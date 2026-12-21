@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a Detail</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f8; margin: 0; padding: 32px 16px; color: #1a1a1a; }
+    form { max-width: 440px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    h1 { font-size: 22px; margin: 0 0 20px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #d0d5dd; border-radius: 8px; font-size: 15px; font-family: inherit; }
+    input:focus, textarea:focus { outline: 2px solid #2563eb; border-color: transparent; }
+    .services { display: grid; gap: 8px; }
+    .services label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 400; font-size: 15px; }
+    .services input { width: auto; }
+    .hp { position: absolute; left: -9999px; }
+    button { margin-top: 22px; width: 100%; padding: 12px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    #msg { margin-top: 14px; font-size: 14px; min-height: 20px; }
+    .ok { color: #15803d; } .err { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <!--
+    Khi nhúng vào website khác: đổi ENDPOINT thành URL Worker đã deploy,
+    ví dụ https://ghl-api-worker.<tai-khoan>.workers.dev/submit
+    và thêm domain của website đó vào ALLOWED_ORIGINS trong wrangler.toml.
+  -->
+  <form id="lead-form">
+    <h1>Book a Detail</h1>
+
+    <label for="name">Name</label>
+    <input id="name" name="name" required autocomplete="name">
+
+    <label for="phone">Phone</label>
+    <input id="phone" name="phone" type="tel" required autocomplete="tel">
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email">
+
+    <label>Services</label>
+    <div class="services">
+      <label><input type="checkbox" name="service" value="Interior Detail"> Interior Detail</label>
+      <label><input type="checkbox" name="service" value="Exterior Detail"> Exterior Detail</label>
+      <label><input type="checkbox" name="service" value="Full Detail"> Full Detail</label>
+      <label><input type="checkbox" name="service" value="Ceramic Coating"> Ceramic Coating</label>
+      <label><input type="checkbox" name="service" value="Paint Correction"> Paint Correction</label>
+    </div>
+
+    <label for="year_make_model">Vehicle (Year / Make / Model)</label>
+    <input id="year_make_model" name="year_make_model" placeholder="2020 Toyota Camry">
+
+    <label for="zip_code">Zip Code</label>
+    <input id="zip_code" name="zip_code" inputmode="numeric">
+
+    <label for="preferred_date">Preferred Date</label>
+    <input id="preferred_date" name="preferred_date" type="date">
+
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes" rows="3"></textarea>
+
+    <!-- Honeypot chống bot: người thật không thấy ô này -->
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <button type="submit">Send</button>
+    <div id="msg" role="status"></div>
+  </form>
+
+  <script>
+    const ENDPOINT = '/submit';
+
+    const form = document.getElementById('lead-form');
+    const msg = document.getElementById('msg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button');
+      btn.disabled = true;
+      msg.className = '';
+      msg.textContent = 'Sending...';
+
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...Object.fromEntries(new FormData(form)),
+            services: new FormData(form).getAll('service'),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Error');
+        msg.className = 'ok';
+        msg.textContent = 'Thanks! We will contact you shortly.';
+        form.reset();
+      } catch (err) {
+        msg.className = 'err';
+        msg.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

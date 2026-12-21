@@ -1,0 +1,24 @@
+name = "ghl-api-worker"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Cho phép import file .html thành chuỗi
+rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
+
+[vars]
+GHL_LOCATION_ID = "yH0VjT11xekklpjJVoSc"
+LEAD_TAG = "web-lead"
+# Các website được phép gửi form, ngăn cách bằng dấu phẩy
+ALLOWED_ORIGINS = "https://shanebenjamindev.github.io,http://localhost:8000,http://localhost:3000,http://localhost:5173,http://127.0.0.1:5500,https://site-a.com,https://site-b.com"
+
+# Pipeline cho dịch vụ (tuỳ chọn): ghi TÊN pipeline đúng như trong GHL › Opportunities.
+# Để trống thì chỉ tạo contact + ghi chú, không tạo Opportunity.
+GHL_PIPELINE = "Business | Lead Journey"
+# Tên stage cho lead mới. Để trống = stage đầu tiên của pipeline.
+GHL_STAGE = ""
+# Giá từng dịch vụ (tuỳ chọn), dùng làm giá trị Opportunity
+SERVICE_PRICES = '{"Interior Detail":150,"Exterior Detail":120,"Full Detail":250,"Ceramic Coating":900,"Paint Correction":600}'
+
+# GHL_TOKEN KHÔNG để ở đây. Đặt bằng:
+#   npx wrangler secret put GHL_TOKEN      (khi deploy)
+#   file .dev.vars                          (khi chạy local)

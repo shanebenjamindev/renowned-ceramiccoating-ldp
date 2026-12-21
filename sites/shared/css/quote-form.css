@@ -1,0 +1,117 @@
+/* Quote form shared by every landing page (markup: .ldp-qf, behaviour: shared/js/quote-form.js).
+   Uses the page theme tokens (--s-000, --line-2, --brand, --r, --fg-2 ...). */
+.ldp-qf {
+  --qf-err: var(--err, #ff9a9a);
+  container-type: inline-size;
+  padding: clamp(20px, 2.4vw, 32px);
+  border-radius: var(--r-xl);
+  background: rgba(21, 28, 30, 0.94);
+  box-shadow:
+    inset 0 0 0 1px var(--line-2),
+    var(--shadow);
+}
+.ldp-qf__title {
+  margin: 0;
+  font-family: var(--ff-d);
+  font-weight: 700;
+  font-variation-settings: "wdth" 108;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.ldp-qf__intro {
+  margin: 8px 0 0;
+  font-size: var(--t-sm);
+  color: var(--fg-2);
+}
+.ldp-qf__grid {
+  display: grid;
+  gap: 14px 16px;
+  margin-top: 20px;
+}
+@container (min-width: 440px) {
+  .ldp-qf__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ldp-qf__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ldp-qf__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--fg-2);
+}
+.ldp-qf__label small {
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--fg-3);
+}
+.ldp-qf__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--s-000);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--fg);
+  font-size: 1rem;
+  color-scheme: dark;
+  transition: box-shadow var(--d-fast) var(--ease);
+}
+.ldp-qf__input::placeholder {
+  color: var(--fg-3);
+}
+.ldp-qf__input:hover {
+  box-shadow: inset 0 0 0 1px var(--line-3);
+}
+.ldp-qf__input:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 1px var(--brand),
+    0 0 0 3px var(--brand-a20);
+}
+.ldp-qf__input[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1px var(--qf-err);
+}
+.ldp-qf__error,
+.ldp-qf__status {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--qf-err);
+}
+.ldp-qf__status:not(:empty) {
+  margin-top: 14px;
+}
+.ldp-qf__submit {
+  width: 100%;
+  justify-content: center;
+  margin-top: 22px;
+}
+.ldp-qf__submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+  transform: none;
+}
+.ldp-qf__foot {
+  margin: 14px 0 0;
+  font-size: 0.8125rem;
+  color: var(--fg-3);
+  text-align: center;
+}
+.ldp-qf__foot a {
+  color: var(--brand);
+  font-weight: 600;
+}
+.ldp-qf__done {
+  padding-block: 24px;
+  text-align: center;
+}
+.ldp-qf__done .ldp-qf__intro {
+  margin-top: 12px;
+  font-size: var(--t-body);
+}

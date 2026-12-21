@@ -1,0 +1,2 @@
+# Copy file này thành .dev.vars rồi dán token thật vào. KHÔNG commit .dev.vars lên git.
+GHL_TOKEN=pit-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
